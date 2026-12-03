@@ -35,7 +35,7 @@ supplier_t<zx::mat::vector_t<D, T>> random_point(const zx::mat::box_shape_t<D, T
         generators[d] = zx::random::uniform(bounds[d][0], bounds[d][1], seed);
     }
 
-    return [generators]() mutable
+    return [generators]() mutable -> zx::mat::vector_t<D, T>
     {
         zx::mat::vector_t<D, T> point;
         for (std::size_t d = 0; d < D; ++d)
