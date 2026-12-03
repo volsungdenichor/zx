@@ -88,29 +88,6 @@ struct dereference_fn
     }
 };
 
-struct proj_fn
-{
-    template <class Func, class Proj>
-    struct impl_t
-    {
-        Func m_func;
-        Proj m_proj;
-
-        template <class... Args>
-        constexpr auto operator()(Args&&... args) const
-        {
-            return std::invoke(m_func, std::invoke(m_proj, std::forward<Args>(args))...);
-        }
-    };
-
-public:
-    template <class Func, class Proj>
-    constexpr auto operator()(Func&& func, Proj&& proj) const
-    {
-        return impl_t<std::decay_t<Func>, std::decay_t<Proj>>{ std::forward<Func>(func), std::forward<Proj>(proj) };
-    }
-};
-
 template <class T>
 struct cast_fn
 {
@@ -200,7 +177,6 @@ inline constexpr auto get_first = get_element<0>;
 inline constexpr auto get_second = get_element<1>;
 
 inline constexpr auto dereference = fn(detail::dereference_fn{});
-inline constexpr auto proj = detail::proj_fn{};
 
 template <class T>
 inline constexpr auto cast = fn(detail::cast_fn<T>{});

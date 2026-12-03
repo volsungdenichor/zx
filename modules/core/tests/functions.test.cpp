@@ -1,6 +1,5 @@
 #include <gmock/gmock.h>
 
-#include <cstddef>
 #include <string>
 #include <zx/functions.hpp>
 
@@ -41,14 +40,6 @@ TEST(functions, dereference)
     EXPECT_THAT(
         [&] { zx::dereference(emptyOpt); },
         testing::ThrowsMessage<std::runtime_error>(testing::HasSubstr("Attempted to dereference an empty value")));
-}
-
-TEST(functions, proj)
-{
-    using namespace std::literals;
-    const auto func = zx::proj(std::plus<>{}, &std::string::size);
-    EXPECT_THAT(func("Hello"s, "World"s), 10);
-    EXPECT_THAT(func("C++"s, "Programming"s), 14);
 }
 
 TEST(functions, cast)
