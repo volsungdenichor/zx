@@ -15,7 +15,6 @@ All modules are header-only (INTERFACE targets) and can be used individually or 
 | [yield](modules/yield/README.md) | Push-based generators, transducers, and reductors |
 | [mat](modules/mat/README.md) | Vectors, matrices, and geometric primitives. N-dimensional strided arrays with Python-like slicing. |
 | [geometry](modules/geometry/README.md) | DCEL mesh, Delaunay triangulation, Voronoi diagram |
-| [nested_text](modules/nested_text/README.md) | S-expression-based data format — parser, printer, serialization |
 | [predicates](modules/predicates/README.md) | Composable value and range predicates with structured validation errors |
 | [random](modules/random/README.md) | Random values generation |
 
