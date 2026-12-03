@@ -18,9 +18,8 @@ set(ZX_MODULE_DEPENDENCIES "
         [sequence [core]]
         [mat [core sequence]]
         [geometry [mat sequence]]
-        [nested_text [core]]
         [yield [core]]
-        [predicates [core nested_text]]
+        [predicates [core]]
         [random []]
     ]
 ")
